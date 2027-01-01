@@ -64,8 +64,8 @@ struct SessionStats {
 };
 
 class $modify(MoodyPlayLayer, PlayLayer) {
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) return false;
         if (level) {
             int id = static_cast<int>(level->m_levelID);
             if (id != SessionStats::get().lastLevel) {
@@ -92,7 +92,9 @@ class $modify(MoodyPlayLayer, PlayLayer) {
 };
 
 class $modify(MoodyMenuLayer, MenuLayer) {
-    SimplePlayer* m_moodIcon = nullptr;
+    struct Fields {
+        SimplePlayer* m_moodIcon = nullptr;
+    };
 
     bool init() {
         if (!MenuLayer::init()) return false;
@@ -108,7 +110,7 @@ class $modify(MoodyMenuLayer, MenuLayer) {
         }
         icon->updateColors();
         icon->setScale(1.1f);
-        m_moodIcon = icon;
+        m_fields->m_moodIcon = icon;
 
         auto btn = CCMenuItemSpriteExtra::create(
             icon,
@@ -166,8 +168,8 @@ class $modify(MoodyMenuLayer, MenuLayer) {
     void onMoodClick(CCObject*) {
         auto& s = SessionStats::get();
 
-        if (m_moodIcon) {
-            m_moodIcon->runAction(CCSequence::create(
+        if (m_fields->m_moodIcon) {
+            m_fields->m_moodIcon->runAction(CCSequence::create(
                 CCScaleTo::create(0.08f, 1.3f, 0.85f),
                 CCScaleTo::create(0.12f, 0.95f, 1.2f),
                 CCScaleTo::create(0.1f, 1.1f, 1.1f),
