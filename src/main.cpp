@@ -2,7 +2,6 @@
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <chrono>
-#include <cstdlib>
 #include <string>
 
 using namespace geode::prelude;
@@ -174,10 +173,6 @@ class $modify(MoodyMenuLayer, MenuLayer) {
                 CCScaleTo::create(0.1f, 1.1f, 1.1f),
                 nullptr
             ));
-        }
-
-        if (s.moodTier() == 3 && (std::rand() % 4 == 0)) {
-            FMODAudioEngine::sharedEngine()->playEffect("s14641.ogg");
         }
 
         std::string msg =
